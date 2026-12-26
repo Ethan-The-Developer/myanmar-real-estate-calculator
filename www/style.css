@@ -1,0 +1,329 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #24366E 0%, #101936 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 12px;
+}
+
+/* Physical Calculator Body */
+.app-container {
+  width: 100%;
+  max-width: 460px;
+  background-color: #1B2955;
+  border: 2px solid #B79E64;
+  border-radius: 26px;
+  padding: 16px;
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.55),
+    inset 0 2px 3px rgba(255, 255, 255, 0.12),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Top Gold Nameplate Header */
+.app-header {
+  background: linear-gradient(145deg, #cbb37a 0%, #B79E64 100%);
+  color: #1B2955;
+  padding: 12px 16px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.app-header h1 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #1B2955;
+}
+
+.lang-btn {
+  background-color: #1B2955;
+  color: #B79E64;
+  border: 1.5px solid #1B2955;
+  padding: 6px 12px;
+  border-radius: 18px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 #0d152e;
+  transition: transform 0.08s ease;
+}
+
+.lang-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* Calculator Function Keys (Tabs) */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tab-btn {
+  padding: 10px 4px;
+  border: 1px solid rgba(183, 158, 100, 0.65);
+  background: linear-gradient(180deg, #273970 0%, #1d2b57 100%);
+  color: #ffffff;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #0e1630;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.tab-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0e1630;
+}
+
+.tab-btn.active {
+  background: linear-gradient(180deg, #cbb37a 0%, #B79E64 100%);
+  color: #1B2955;
+  border-color: #e2cfa0;
+  box-shadow: 0 3px 0 #7a6638;
+}
+
+/* Main Calculator Screen / Card Area */
+.card {
+  background-color: #142044;
+  border: 2px solid #B79E64;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: inset 0 5px 14px rgba(0, 0, 0, 0.5);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.tab-content h2 {
+  font-size: 1.05rem;
+  color: #B79E64;
+  margin-bottom: 4px;
+  letter-spacing: 0.3px;
+}
+
+.tab-content p {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  margin-bottom: 14px;
+  line-height: 1.35;
+}
+
+/* Recessed Digital Input Fields */
+.input-group {
+  margin-bottom: 12px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #B79E64;
+  margin-bottom: 5px;
+}
+
+.input-group input,
+.select-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid rgba(183, 158, 100, 0.55);
+  border-radius: 10px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-family: 'Consolas', 'Courier New', monospace;
+  background-color: #0d152e;
+  color: #ffffff;
+  outline: none;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+  text-align: right;
+}
+
+.select-input {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.input-group input::placeholder {
+  color: #64748b;
+  font-weight: 400;
+}
+
+.input-group input:focus,
+.select-input:focus {
+  border-color: #B79E64;
+}
+
+.select-input option {
+  background-color: #1B2955;
+  color: #ffffff;
+}
+
+/* Tactile 3D Calculate / Equals Button */
+.primary-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(180deg, #d1ba83 0%, #B79E64 100%);
+  color: #1B2955;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 6px;
+  margin-bottom: 16px;
+  box-shadow:
+    0 5px 0 #7a6638,
+    0 8px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.04);
+}
+
+.primary-btn:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 #7a6638,
+    0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* LCD-Style Result Display */
+.result-box {
+  background-color: #0b1228;
+  border: 1.5px solid #B79E64;
+  padding: 12px 14px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.7);
+}
+
+.result-box span {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.result-box strong {
+  font-size: 1.15rem;
+  font-family: 'Consolas', 'Courier New', monospace;
+  color: #f0d797;
+  text-align: right;
+  letter-spacing: 0.4px;
+}
+
+/* History Tape Section */
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.clear-btn {
+  background-color: #24356B;
+  color: #B79E64;
+  border: 1px solid #B79E64;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #0e1630;
+}
+
+.clear-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.history-item {
+  background-color: #0d152e;
+  border-left: 3px solid #B79E64;
+  border-top: 1px solid rgba(183, 158, 100, 0.25);
+  border-right: 1px solid rgba(183, 158, 100, 0.25);
+  border-bottom: 1px solid rgba(183, 158, 100, 0.25);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.history-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.history-type {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #B79E64;
+}
+
+.history-time {
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.history-details {
+  font-size: 0.8rem;
+  font-family: 'Consolas', 'Courier New', monospace;
+  color: #cbd5e1;
+  margin-bottom: 4px;
+}
+
+.history-result {
+  font-size: 0.98rem;
+  font-weight: 700;
+  font-family: 'Consolas', 'Courier New', monospace;
+  color: #ffffff;
+  text-align: right;
+}
+
+.empty-history {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.88rem;
+  padding: 20px 0;
+}
