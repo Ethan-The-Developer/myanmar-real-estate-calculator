@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Myanmar Real Estate Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1 id="app-title">Myanmar Real Estate Calculator</h1>
+      <button id="lang-toggle" class="lang-btn">မြန်မာ</button>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="price-tab" id="tab-price">Price</button>
+      <button class="tab-btn" data-tab="loan-tab" id="tab-loan">Loan</button>
+      <button class="tab-btn" data-tab="roi-tab" id="tab-roi">ROI</button>
+      <button class="tab-btn" data-tab="land-tab" id="tab-land">Land</button>
+      <button class="tab-btn" data-tab="build-tab" id="tab-build">Build</button>
+      <button class="tab-btn" data-tab="curr-tab" id="tab-curr">FX</button>
+      <button class="tab-btn" data-tab="history-tab" id="tab-history">History</button>
+    </div>
+
+    <main class="card">
+      <!-- Tab 1: Property Price Calculator -->
+      <section id="price-tab" class="tab-content active">
+        <h2 id="price-title">Property Price Calculator</h2>
+        <p id="price-desc">Enter the area and price per sq ft to see the total cost.</p>
+
+        <div class="input-group">
+          <label for="area-input" id="label-area">Area (Sq Ft)</label>
+          <input type="number" id="area-input" placeholder="e.g. 1200">
+        </div>
+
+        <div class="input-group">
+          <label for="price-input" id="label-price">Price per Sq Ft (MMK)</label>
+          <input type="number" id="price-input" placeholder="e.g. 150000">
+        </div>
+
+        <button id="calc-price-btn" class="primary-btn">Calculate</button>
+
+        <div class="result-box">
+          <span id="price-result-label">Total Price:</span>
+          <strong id="price-result-value">0 MMK</strong>
+        </div>
+      </section>
+
+      <!-- Tab 2: Loan & Installment Calculator -->
+      <section id="loan-tab" class="tab-content">
+        <h2 id="loan-title">Loan & Installment Calculator</h2>
+        <p id="loan-desc">Estimate your monthly payment based on loan amount, interest, and term.</p>
+
+        <div class="input-group">
+          <label for="loan-amount" id="label-loan-amount">Loan Amount (MMK)</label>
+          <input type="number" id="loan-amount" placeholder="e.g. 100000000">
+        </div>
+
+        <div class="input-group">
+          <label for="interest-rate" id="label-interest">Annual Interest Rate (%)</label>
+          <input type="number" id="interest-rate" step="0.1" placeholder="e.g. 10">
+        </div>
+
+        <div class="input-group">
+          <label for="loan-years" id="label-years">Loan Term (Years)</label>
+          <input type="number" id="loan-years" placeholder="e.g. 10">
+        </div>
+
+        <button id="calc-loan-btn" class="primary-btn">Calculate</button>
+
+        <div class="result-box">
+          <span id="loan-result-label">Monthly Payment:</span>
+          <strong id="loan-result-value">0 MMK</strong>
+        </div>
+      </section>
+
+      <!-- Tab 3: ROI & Rental Yield Calculator -->
+      <section id="roi-tab" class="tab-content">
+        <h2 id="roi-title">ROI & Rental Yield Calculator</h2>
+        <p id="roi-desc">Calculate your annual rental yield percentage and yearly income.</p>
+
+        <div class="input-group">
+          <label for="roi-price" id="label-roi-price">Property Price (MMK)</label>
+          <input type="number" id="roi-price" placeholder="e.g. 200000000">
+        </div>
+
+        <div class="input-group">
+          <label for="roi-rent" id="label-roi-rent">Monthly Rent (MMK)</label>
+          <input type="number" id="roi-rent" placeholder="e.g. 1500000">
+        </div>
+
+        <div class="input-group">
+          <label for="roi-expenses" id="label-roi-expenses">Yearly Expenses (MMK)</label>
+          <input type="number" id="roi-expenses" placeholder="e.g. 1000000 (optional)">
+        </div>
+
+        <button id="calc-roi-btn" class="primary-btn">Calculate</button>
+
+        <div class="result-box">
+          <span id="roi-yield-label">Net Rental Yield:</span>
+          <strong id="roi-yield-value">0.00%</strong>
+        </div>
+
+        <div class="result-box" style="margin-top: 10px;">
+          <span id="roi-income-label">Net Yearly Income:</span>
+          <strong id="roi-income-value">0 MMK</strong>
+        </div>
+      </section>
+
+      <!-- Tab 4: Land Measurement Calculator -->
+      <section id="land-tab" class="tab-content">
+        <h2 id="land-title">Land Measurement Calculator</h2>
+        <p id="land-desc">Convert land size between Square Feet, Square Meters, Acres, and Hectares.</p>
+
+        <div class="input-group">
+          <label for="land-value" id="label-land-value">Enter Land Size</label>
+          <input type="number" id="land-value" placeholder="e.g. 2400">
+        </div>
+
+        <div class="input-group">
+          <label for="land-unit" id="label-land-unit">Select Unit</label>
+          <select id="land-unit" class="select-input">
+            <option value="sqft">Square Feet (Sq Ft)</option>
+            <option value="sqm">Square Meters (Sq M)</option>
+            <option value="acre">Acres</option>
+            <option value="hectare">Hectares</option>
+          </select>
+        </div>
+
+        <button id="calc-land-btn" class="primary-btn">Convert</button>
+
+        <div class="result-box">
+          <span id="res-sqft-label">Sq Ft:</span>
+          <strong id="res-sqft">0</strong>
+        </div>
+        <div class="result-box" style="margin-top: 8px;">
+          <span id="res-sqm-label">Sq M:</span>
+          <strong id="res-sqm">0</strong>
+        </div>
+        <div class="result-box" style="margin-top: 8px;">
+          <span id="res-acre-label">Acres:</span>
+          <strong id="res-acre">0</strong>
+        </div>
+        <div class="result-box" style="margin-top: 8px;">
+          <span id="res-hectare-label">Hectares:</span>
+          <strong id="res-hectare">0</strong>
+        </div>
+      </section>
+
+      <!-- Tab 5: Construction Cost Calculator -->
+      <section id="build-tab" class="tab-content">
+        <h2 id="build-title">Construction Cost Calculator</h2>
+        <p id="build-desc">Estimate total building cost based on floor area, floors, and rate per sq ft.</p>
+
+        <div class="input-group">
+          <label for="build-area" id="label-build-area">Area per Floor (Sq Ft)</label>
+          <input type="number" id="build-area" placeholder="e.g. 1200">
+        </div>
+
+        <div class="input-group">
+          <label for="build-floors" id="label-build-floors">Number of Floors</label>
+          <input type="number" id="build-floors" placeholder="e.g. 2">
+        </div>
+
+        <div class="input-group">
+          <label for="build-rate" id="label-build-rate">Cost per Sq Ft (MMK)</label>
+          <input type="number" id="build-rate" placeholder="e.g. 85000">
+        </div>
+
+        <button id="calc-build-btn" class="primary-btn">Calculate</button>
+
+        <div class="result-box">
+          <span id="build-area-label">Total Floor Area:</span>
+          <strong id="build-total-area">0 Sq Ft</strong>
+        </div>
+        <div class="result-box" style="margin-top: 10px;">
+          <span id="build-cost-label">Estimated Cost:</span>
+          <strong id="build-total-cost">0 MMK</strong>
+        </div>
+      </section>
+
+      <!-- Tab 6: Currency Converter -->
+      <section id="curr-tab" class="tab-content">
+        <h2 id="curr-title">Currency Converter (Offline)</h2>
+        <p id="curr-desc">Convert between MMK and foreign currencies using your preferred exchange rate.</p>
+
+        <div class="input-group">
+          <label for="curr-amount" id="label-curr-amount">Amount</label>
+          <input type="number" id="curr-amount" placeholder="e.g. 10000000">
+        </div>
+
+        <div class="input-group">
+          <label for="curr-from" id="label-curr-from">From</label>
+          <select id="curr-from" class="select-input">
+            <option value="MMK">MMK (Myanmar Kyat)</option>
+            <option value="USD">USD (US Dollar)</option>
+            <option value="THB">THB (Thai Baht)</option>
+            <option value="SGD">SGD (Singapore Dollar)</option>
+            <option value="EUR">EUR (Euro)</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="curr-to" id="label-curr-to">To</label>
+          <select id="curr-to" class="select-input">
+            <option value="USD">USD (US Dollar)</option>
+            <option value="MMK">MMK (Myanmar Kyat)</option>
+            <option value="THB">THB (Thai Baht)</option>
+            <option value="SGD">SGD (Singapore Dollar)</option>
+            <option value="EUR">EUR (Euro)</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="curr-rate" id="label-curr-rate">1 Foreign Unit = ? MMK (custom rate)</label>
+          <input type="number" id="curr-rate" placeholder="e.g. 4500">
+        </div>
+
+        <button id="calc-curr-btn" class="primary-btn">Convert</button>
+
+        <div class="result-box">
+          <span id="curr-result-label">Converted Amount:</span>
+          <strong id="curr-result-value">0</strong>
+        </div>
+      </section>
+
+      <!-- Tab 7: Calculation History -->
+      <section id="history-tab" class="tab-content">
+        <div class="history-header">
+          <h2 id="history-title">Calculation History</h2>
+          <button id="clear-history-btn" class="clear-btn">Clear</button>
+        </div>
+        <div id="history-list" class="history-list">
+          <p class="empty-history" id="empty-history-msg">No calculations yet.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
