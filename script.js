@@ -55,7 +55,11 @@ const translations = {
     clearBtn: "Clear",
     emptyHistory: "No calculations yet.",
     unit: "MMK",
-    sqftUnit: "Sq Ft"
+    sqftUnit: "Sq Ft",
+    copyBtn: "Copy Quote",
+    shareBtn: "Share / Viber",
+    copiedMsg: "Quote copied for Viber!"
+
   },
   my: {
     appTitle: "မြန်မာ အိမ်ခြံမြေ တွက်ချက်စက်",
@@ -119,6 +123,53 @@ const translations = {
 
 let currentLang = "en";
 let calcHistory = JSON.parse(localStorage.getItem("mmRealEstateHistory")) || [];
+const globalShareBar = document.getElementById("global-share-bar");
+const copyQuoteBtn = document.getElementById("copy-quote-btn");
+const shareQuoteBtn = document.getElementById("share-quote-btn");
+const copyToast = document.getElementById("copy-toast");
+
+function showToast(msg) {
+  copyToast.textContent = msg;
+  copyToast.classList.add("show");
+  setTimeout(() => copyToast.classList.remove("show"), 2000);
+}
+
+function formatQuoteText(item) {
+  const title = currentLang === "en" ? item.typeEn : item.typeMy;
+  return `Mingalar Realty — ${title}\n${item.details}\nResult: ${item.resultText}`;
+}
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast(translations[currentLang].copiedMsg);
+    });
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showToast(translations[currentLang].copiedMsg);
+  }
+}
+
+function shareText(text) {
+  if (navigator.share) {
+    navigator.share({ text }).catch(() => copyText(text));
+  } else {
+    copyText(text);
+  }
+}
+
+copyQuoteBtn.addEventListener("click", () => {
+  if (calcHistory.length > 0) copyText(formatQuoteText(calcHistory[0]));
+});
+
+shareQuoteBtn.addEventListener("click", () => {
+  if (calcHistory.length > 0) shareText(formatQuoteText(calcHistory[0]));
+});
 
 // Tab Switching
 const tabBtns = document.querySelectorAll(".tab-btn");
@@ -137,8 +188,11 @@ tabBtns.forEach((btn) => {
     if (targetId === "history-tab") {
       renderHistory();
     }
+    globalShareBar.style.display =
+  targetId !== "history-tab" && calcHistory.length > 0 ? "flex" : "none";
   });
 });
+
 
 // Elements
 const langToggleBtn = document.getElementById("lang-toggle");
@@ -208,6 +262,7 @@ function saveToHistory(typeEn, typeMy, details, resultText) {
   if (calcHistory.length > 50) {
     calcHistory.pop();
   }
+globalShareBar.style.display = "flex";
 
   localStorage.setItem("mmRealEstateHistory", JSON.stringify(calcHistory));
 }
@@ -232,10 +287,19 @@ function renderHistory() {
       </div>
       <div class="history-details">${item.details}</div>
       <div class="history-result">${item.resultText}</div>
+      <div class="history-actions">
+        <button type="button" class="history-mini-btn copy">${currentLang === "en" ? "Copy" : "ကော်ပီ"}</button>
+        <button type="button" class="history-mini-btn share">${currentLang === "en" ? "Share" : "မျှဝေ"}</button>
+      </div>
     `;
+
+    const quote = formatQuoteText(item);
+    div.querySelector(".copy").addEventListener("click", () => copyText(quote));
+    div.querySelector(".share").addEventListener("click", () => shareText(quote));
     historyListEl.appendChild(div);
   });
 }
+
 
 clearHistoryBtn.addEventListener("click", () => {
   calcHistory = [];
