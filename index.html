@@ -26,6 +26,7 @@
       <button class="tab-btn" data-tab="land-tab" id="tab-land">Land</button>
       <button class="tab-btn" data-tab="build-tab" id="tab-build">Build</button>
       <button class="tab-btn" data-tab="curr-tab" id="tab-curr">FX</button>
+      <button class="tab-btn" data-tab="ird-tab" id="tab-ird">IRD</button>
       <button class="tab-btn" data-tab="history-tab" id="tab-history">History</button>
     </div>
 
@@ -232,6 +233,83 @@
       </section>
 
       <!-- Tab 7: Calculation History -->
+       <!-- Tab: IRD Tax Calculator -->
+<section id="ird-tab" class="tab-content">
+  <h2 id="ird-title">IRD Tax Calculator</h2>
+  <p id="ird-desc">Calculate buying or selling tax using IRD fixed rates or sale price.</p>
+
+  <div class="input-group">
+    <label for="ird-mode" id="label-ird-mode">Tax Type</label>
+    <select id="ird-mode">
+      <option value="buy" id="opt-ird-buy">Buying Tax</option>
+      <option value="sell" id="opt-ird-sell">Selling Tax (Capital Gains)</option>
+    </select>
+  </div>
+
+  <div class="input-group">
+    <label for="ird-tsp" id="label-ird-tsp">Township (Official IRD Rate)</label>
+    <select id="ird-tsp">
+      <option value="manual">Manual Rate Entry</option>
+      <!-- You can add official PDF township rates here -->
+    </select>
+  </div>
+
+  <div class="input-group">
+    <label for="ird-rate" id="label-ird-rate">IRD Fixed Rate per Sq Ft (MMK)</label>
+    <input type="number" id="ird-rate" placeholder="e.g., 100000" />
+  </div>
+
+  <div class="input-group">
+    <label for="ird-width" id="label-ird-width">Width (ft)</label>
+    <input type="number" id="ird-width" placeholder="e.g., 40" />
+  </div>
+
+  <div class="input-group">
+    <label for="ird-length" id="label-ird-length">Length (ft)</label>
+    <input type="number" id="ird-length" placeholder="e.g., 60" />
+  </div>
+
+  <div class="input-group">
+    <label for="ird-sale-price" id="label-ird-sale">Current Sale Price (MMK) — Optional</label>
+    <input type="number" id="ird-sale-price" placeholder="Uses higher of IRD or sale price" />
+  </div>
+
+  <!-- Buying Tax Only -->
+  <div class="input-group" id="ird-buy-group">
+    <label for="ird-income-proof" id="label-ird-proof">Income Tax Proof</label>
+    <select id="ird-income-proof">
+      <option value="no" id="opt-proof-no">Cannot show income tax (7.5%)</option>
+      <option value="yes" id="opt-proof-yes">Can show enough income tax (4.5%)</option>
+    </select>
+  </div>
+
+  <!-- Selling Tax Only -->
+  <div id="ird-sell-group" style="display: none;">
+    <div class="input-group">
+      <label for="ird-buy-cost" id="label-ird-buy-cost">Original Buying Cost (MMK)</label>
+      <input type="number" id="ird-buy-cost" placeholder="e.g., 20000000" />
+    </div>
+    <div class="input-group">
+      <label for="ird-maint-cost" id="label-ird-maint">Maintenance &amp; Other Fees (MMK)</label>
+      <input type="number" id="ird-maint-cost" placeholder="e.g., 5000000" />
+    </div>
+  </div>
+
+  <button type="button" class="calc-btn" id="calc-ird-btn">Calculate</button>
+
+  <div class="result-box">
+    <div class="result-row">
+      <span id="ird-base-label">Taxable Value (Higher):</span>
+      <span id="ird-base-value">0 MMK</span>
+    </div>
+    <div class="result-row">
+      <span id="ird-result-label">Estimated IRD Tax:</span>
+      <span id="ird-result-value">0 MMK</span>
+    </div>
+    <p id="ird-note" style="font-size: 0.85em; margin-top: 8px; display: none;"></p>
+  </div>
+</section>
+
       <section id="history-tab" class="tab-content">
         <div class="history-header">
           <h2 id="history-title">Calculation History</h2>

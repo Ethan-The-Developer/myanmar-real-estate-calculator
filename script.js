@@ -8,6 +8,7 @@ const translations = {
     tabLand: "Land",
     tabBuild: "Build",
     tabCurr: "FX",
+    tabIrd: "IRD",
     tabHistory: "History",
     priceTitle: "Property Price Calculator",
     priceDesc: "Enter the area and price per sq ft to see the total cost.",
@@ -51,6 +52,25 @@ const translations = {
     labelCurrTo: "To",
     labelCurrRate: "1 Foreign Unit = ? MMK (custom rate)",
     currResultLabel: "Converted Amount:",
+    irdTitle: "IRD Tax Calculator",
+    irdDesc: "Calculate buying or selling tax using IRD fixed rates or sale price.",
+    labelIrdMode: "Tax Type",
+    optIrdBuy: "Buying Tax",
+    optIrdSell: "Selling Tax (Capital Gains)",
+    labelIrdTsp: "Township (Official IRD Rate)",
+    labelIrdRate: "IRD Fixed Rate per Sq Ft (MMK)",
+    labelIrdWidth: "Width (ft)",
+    labelIrdLength: "Length (ft)",
+    labelIrdSale: "Current Sale Price (MMK) — Optional",
+    labelIrdProof: "Income Tax Proof",
+    optProofNo: "Cannot show income tax (7.5%)",
+    optProofYes: "Can show enough income tax (4.5%)",
+    labelIrdBuyCost: "Original Buying Cost (MMK)",
+    labelIrdMaint: "Maintenance & Other Fees (MMK)",
+    irdBaseLabel: "Taxable Value (Higher):",
+    irdResultLabel: "Estimated IRD Tax:",
+    irdSellNote: "Note: Capital gains tax (10%) must be paid within 1 month.",
+    irdNoGainNote: "No capital gain — taxable gain is 0 MMK.",
     historyTitle: "Calculation History",
     clearBtn: "Clear",
     emptyHistory: "No calculations yet.",
@@ -59,7 +79,6 @@ const translations = {
     copyBtn: "Copy Quote",
     shareBtn: "Share / Viber",
     copiedMsg: "Quote copied for Viber!"
-
   },
   my: {
     appTitle: "မြန်မာ အိမ်ခြံမြေ တွက်ချက်စက်",
@@ -70,6 +89,7 @@ const translations = {
     tabLand: "မြေအကျယ်",
     tabBuild: "ဆောက်လုပ်စရိတ်",
     tabCurr: "ငွေလဲ",
+    tabIrd: "ရာဖြတ်နှုန်း",
     tabHistory: "မှတ်တမ်း",
     priceTitle: "အိမ်ခြံမြေ ဈေးနှုန်း တွက်ချက်စက်",
     priceDesc: "စုစုပေါင်း ကျသင့်ငွေကို သိရန် ဧရိယာနှင့် တစ်စတုရန်းပေ ဈေးနှုန်းကို ထည့်သွင်းပါ။",
@@ -113,12 +133,40 @@ const translations = {
     labelCurrTo: "သို့",
     labelCurrRate: "နိုင်ငံခြားငွေ ၁ ယူနစ် = ? ကျပ်",
     currResultLabel: "ပြောင်းလဲပြီး ပမာဏ:",
+    irdTitle: "ရာဖြတ်နှုန်း အခွန်တွက်ချက်စက်",
+    irdDesc: "ရာဖြတ်နှုန်း သို့မဟုတ် လက်ရှိရောင်းဈေးဖြင့် အဝယ်/အရောင်း အခွန်ကို တွက်ချက်ပါ။",
+    labelIrdMode: "အခွန်အမျိုးအစား",
+    optIrdBuy: "အဝယ်ခွန်",
+    optIrdSell: "အရောင်းခွန် (အမြတ်ခွန်)",
+    labelIrdTsp: "မြို့နယ် (တရားဝင် ရာဖြတ်နှုန်း)",
+    labelIrdRate: "၁ စတုရန်းပေ ရာဖြတ်နှုန်း (ကျပ်)",
+    labelIrdWidth: "အကျယ် (ပေ)",
+    labelIrdLength: "အရှည် (ပေ)",
+    labelIrdSale: "လက်ရှိ ရောင်းဈေး (ကျပ်) — မထည့်လည်းရပါ",
+    labelIrdProof: "ဝင်ငွေခွန် ပြသနိုင်မှု",
+    optProofNo: "ဝင်ငွေခွန် မပြနိုင်ပါ (၇.၅%)",
+    optProofYes: "ဝင်ငွေခွန် လုံလောက်စွာ ပြနိုင်ပါသည် (၄.၅%)",
+    labelIrdBuyCost: "မူလ ဝယ်ယူခဲ့သည့် တန်ဖိုး (ကျပ်)",
+    labelIrdMaint: "ပြုပြင်ထိန်းသိမ်းစရိတ်နှင့် အခြားစရိတ် (ကျပ်)",
+    irdBaseLabel: "အခွန်စည်းကြပ်မည့် တန်ဖိုး (အမြင့်ဆုံး):",
+    irdResultLabel: "ခန့်မှန်း ရာဖြတ်အခွန်:",
+    irdSellNote: "မှတ်ချက် - အရောင်းအမြတ်ခွန် (၁၀%) ကို ၁ လအတွင်း ပေးဆောင်ရပါမည်။",
+    irdNoGainNote: "အမြတ်မရှိပါ — အခွန်စည်းကြပ်မည့် အမြတ် ၀ ကျပ် ဖြစ်ပါသည်။",
     historyTitle: "တွက်ချက်မှု မှတ်တမ်း",
     clearBtn: "ဖျက်မည်",
     emptyHistory: "မှတ်တမ်း မရှိသေးပါ။",
     unit: "ကျပ်",
-    sqftUnit: "စတုရန်းပေ"
+    sqftUnit: "စတုရန်းပေ",
+    copyBtn: "ကော်ပီကူးမည်",
+    shareBtn: "မျှဝေမည် / Viber",
+    copiedMsg: "Viber အတွက် ကော်ပီကူးပြီးပါပြီ!"
   }
+};
+
+// Official IRD Township Rates (MMK per sq ft)
+// When you get updated PDF rates, add them here like: "bahan": 150000,
+const townshipRates = {
+  // example: 100000
 };
 
 let currentLang = "en";
@@ -189,10 +237,9 @@ tabBtns.forEach((btn) => {
       renderHistory();
     }
     globalShareBar.style.display =
-  targetId !== "history-tab" && calcHistory.length > 0 ? "flex" : "none";
+      targetId !== "history-tab" && calcHistory.length > 0 ? "flex" : "none";
   });
 });
-
 
 // Elements
 const langToggleBtn = document.getElementById("lang-toggle");
@@ -237,8 +284,45 @@ const currRateInput = document.getElementById("curr-rate");
 const calcCurrBtn = document.getElementById("calc-curr-btn");
 const currResultValue = document.getElementById("curr-result-value");
 
+// IRD Elements
+const irdModeSelect = document.getElementById("ird-mode");
+const irdTspSelect = document.getElementById("ird-tsp");
+const irdRateInput = document.getElementById("ird-rate");
+const irdWidthInput = document.getElementById("ird-width");
+const irdLengthInput = document.getElementById("ird-length");
+const irdSalePriceInput = document.getElementById("ird-sale-price");
+const irdBuyGroup = document.getElementById("ird-buy-group");
+const irdSellGroup = document.getElementById("ird-sell-group");
+const irdIncomeProofSelect = document.getElementById("ird-income-proof");
+const irdBuyCostInput = document.getElementById("ird-buy-cost");
+const irdMaintCostInput = document.getElementById("ird-maint-cost");
+const calcIrdBtn = document.getElementById("calc-ird-btn");
+const irdBaseValue = document.getElementById("ird-base-value");
+const irdResultValue = document.getElementById("ird-result-value");
+const irdNoteEl = document.getElementById("ird-note");
+
 const historyListEl = document.getElementById("history-list");
 const clearHistoryBtn = document.getElementById("clear-history-btn");
+
+// IRD Mode Switch (Buy vs Sell)
+irdModeSelect.addEventListener("change", () => {
+  if (irdModeSelect.value === "buy") {
+    irdBuyGroup.style.display = "block";
+    irdSellGroup.style.display = "none";
+  } else {
+    irdBuyGroup.style.display = "none";
+    irdSellGroup.style.display = "block";
+  }
+  irdNoteEl.style.display = "none";
+});
+
+// IRD Township Dropdown Auto-Fill
+irdTspSelect.addEventListener("change", () => {
+  const selected = irdTspSelect.value;
+  if (selected !== "manual" && townshipRates[selected]) {
+    irdRateInput.value = townshipRates[selected];
+  }
+});
 
 // History Helpers
 function saveToHistory(typeEn, typeMy, details, resultText) {
@@ -258,11 +342,10 @@ function saveToHistory(typeEn, typeMy, details, resultText) {
     timeStr
   });
 
-  // Keep latest 50 calculations
   if (calcHistory.length > 50) {
     calcHistory.pop();
   }
-globalShareBar.style.display = "flex";
+  globalShareBar.style.display = "flex";
 
   localStorage.setItem("mmRealEstateHistory", JSON.stringify(calcHistory));
 }
@@ -300,7 +383,6 @@ function renderHistory() {
   });
 }
 
-
 clearHistoryBtn.addEventListener("click", () => {
   calcHistory = [];
   localStorage.removeItem("mmRealEstateHistory");
@@ -320,6 +402,7 @@ langToggleBtn.addEventListener("click", () => {
   document.getElementById("tab-land").textContent = t.tabLand;
   document.getElementById("tab-build").textContent = t.tabBuild;
   document.getElementById("tab-curr").textContent = t.tabCurr;
+  document.getElementById("tab-ird").textContent = t.tabIrd;
   document.getElementById("tab-history").textContent = t.tabHistory;
 
   document.getElementById("price-title").textContent = t.priceTitle;
@@ -374,6 +457,28 @@ langToggleBtn.addEventListener("click", () => {
   calcCurrBtn.textContent = t.convertBtn;
   document.getElementById("curr-result-label").textContent = t.currResultLabel;
 
+  document.getElementById("ird-title").textContent = t.irdTitle;
+  document.getElementById("ird-desc").textContent = t.irdDesc;
+  document.getElementById("label-ird-mode").textContent = t.labelIrdMode;
+  document.getElementById("opt-ird-buy").textContent = t.optIrdBuy;
+  document.getElementById("opt-ird-sell").textContent = t.optIrdSell;
+  document.getElementById("label-ird-tsp").textContent = t.labelIrdTsp;
+  document.getElementById("label-ird-rate").textContent = t.labelIrdRate;
+  document.getElementById("label-ird-width").textContent = t.labelIrdWidth;
+  document.getElementById("label-ird-length").textContent = t.labelIrdLength;
+  document.getElementById("label-ird-sale").textContent = t.labelIrdSale;
+  document.getElementById("label-ird-proof").textContent = t.labelIrdProof;
+  document.getElementById("opt-proof-no").textContent = t.optProofNo;
+  document.getElementById("opt-proof-yes").textContent = t.optProofYes;
+  document.getElementById("label-ird-buy-cost").textContent = t.labelIrdBuyCost;
+  document.getElementById("label-ird-maint").textContent = t.labelIrdMaint;
+  calcIrdBtn.textContent = t.calcBtn;
+  document.getElementById("ird-base-label").textContent = t.irdBaseLabel;
+  document.getElementById("ird-result-label").textContent = t.irdResultLabel;
+
+  copyQuoteBtn.textContent = t.copyBtn;
+  shareQuoteBtn.textContent = t.shareBtn;
+
   document.getElementById("history-title").textContent = t.historyTitle;
   clearHistoryBtn.textContent = t.clearBtn;
 
@@ -383,6 +488,7 @@ langToggleBtn.addEventListener("click", () => {
   calculateLand(false);
   calculateBuild(false);
   calculateCurrency(false);
+  calculateIrd(false);
   renderHistory();
 });
 
@@ -612,6 +718,72 @@ function calculateCurrency(save = true) {
 }
 
 calcCurrBtn.addEventListener("click", () => calculateCurrency(true));
+
+// IRD Tax Calculator
+function calculateIrd(save = true) {
+  const t = translations[currentLang];
+  const unit = t.unit;
+  const mode = irdModeSelect.value;
+  const rate = parseFloat(irdRateInput.value) || 0;
+  const width = parseFloat(irdWidthInput.value) || 0;
+  const length = parseFloat(irdLengthInput.value) || 0;
+  const salePrice = parseFloat(irdSalePriceInput.value) || 0;
+
+  const area = width * length;
+  const irdAssessed = area * rate;
+  const taxableValue = Math.max(irdAssessed, salePrice);
+
+  if (taxableValue <= 0) {
+    irdBaseValue.textContent = `0 ${unit}`;
+    irdResultValue.textContent = `0 ${unit}`;
+    irdNoteEl.style.display = "none";
+    return;
+  }
+
+  irdBaseValue.textContent = `${Math.round(taxableValue).toLocaleString()} ${unit}`;
+
+  if (mode === "buy") {
+    const hasProof = irdIncomeProofSelect.value === "yes";
+    const taxRate = hasProof ? 0.045 : 0.075;
+    const taxRateLabel = hasProof ? "4.5%" : "7.5%";
+    const taxAmount = taxableValue * taxRate;
+    const resultText = `${Math.round(taxAmount).toLocaleString()} ${unit}`;
+
+    irdResultValue.textContent = resultText;
+    irdNoteEl.style.display = "none";
+
+    if (save) {
+      saveToHistory(
+        "IRD Buying Tax",
+        "ရာဖြတ် အဝယ်ခွန်",
+        `Taxable: ${Math.round(taxableValue).toLocaleString()} MMK | Rate: ${taxRateLabel}`,
+        resultText
+      );
+    }
+  } else {
+    const buyCost = parseFloat(irdBuyCostInput.value) || 0;
+    const maintCost = parseFloat(irdMaintCostInput.value) || 0;
+    const totalCost = buyCost + maintCost;
+    const gain = taxableValue - totalCost;
+    const taxAmount = gain > 0 ? gain * 0.1 : 0;
+    const resultText = `${Math.round(taxAmount).toLocaleString()} ${unit}`;
+
+    irdResultValue.textContent = resultText;
+    irdNoteEl.textContent = gain > 0 ? t.irdSellNote : t.irdNoGainNote;
+    irdNoteEl.style.display = "block";
+
+    if (save) {
+      saveToHistory(
+        "IRD Selling Tax",
+        "ရာဖြတ် အရောင်းခွန်",
+        `Taxable: ${Math.round(taxableValue).toLocaleString()} | Cost: ${Math.round(totalCost).toLocaleString()} | Gain: ${Math.round(Math.max(gain, 0)).toLocaleString()}`,
+        resultText
+      );
+    }
+  }
+}
+
+calcIrdBtn.addEventListener("click", () => calculateIrd(true));
 
 // Initial History Render
 renderHistory();
